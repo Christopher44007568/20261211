@@ -1,0 +1,11 @@
+/build/
+/artifacts/*
+!/artifacts/.gitkeep
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+core
+core.*
+tools/ref/
