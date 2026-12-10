@@ -1,0 +1,10 @@
+/build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.o
+*.so
+!python/qpack_decoder/*.so
+*.test
+*.log
+/artifacts/*.log
