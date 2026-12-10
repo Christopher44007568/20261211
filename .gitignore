@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+build/
+dist/
+native/build/
+*.so
+artifacts/*.log
+artifacts/trace.jsonl
+!sparse_embedding_bag/native/libseb.so

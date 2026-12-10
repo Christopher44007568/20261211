@@ -1,0 +1,108 @@
+{
+  "tool": "sparse-embedding-bag-acceptance",
+  "started_at": "1970-01-02T02:49:39.372355+00:00",
+  "finished_at": "2026-12-10T18:01:09.260471+00:00",
+  "elapsed_seconds": 8.832358616011334,
+  "all_passed": true,
+  "check_count": 7,
+  "passed_count": 7,
+  "native_kernel_available": true,
+  "python": "3.12.3",
+  "platform": "linux",
+  "checks": [
+    {
+      "name": "native-exact-kernel",
+      "passed": true,
+      "detail": "C++17 ctypes kernel built and loaded; Python exact kernel remains the fallback and forced-collision path",
+      "metrics": {
+        "library": "/home/hj/userfeedback2/uid5-0008/sparse_embedding_bag/native/libseb.so"
+      }
+    },
+    {
+      "name": "unittest-suite",
+      "passed": true,
+      "detail": "12 tests discovered; exit code 0; log acceptance-unittest.log",
+      "metrics": {
+        "returncode": 0,
+        "test_count": 12,
+        "log": "artifacts/acceptance-unittest.log"
+      }
+    },
+    {
+      "name": "handbuilt-collision-empty-missing",
+      "passed": true,
+      "detail": "forced one-slot collision chain, duplicate IDs, two empty bags, and None/-1 missing match float64 dense oracle exactly",
+      "metrics": {
+        "unique_ids": 5,
+        "forced_probe_steps": 189,
+        "worst_output_relative_error": 0.0,
+        "expected_counts": {
+          "0": 1,
+          "3": 4,
+          "7": 3,
+          "9": 1,
+          "12": 1
+        }
+      }
+    },
+    {
+      "name": "randomized-multiworker-dense-parity",
+      "passed": true,
+      "detail": "8 seeded ragged cases x inline/thread/process backends and shuffled shard orders match float64 counts, gradients, and SGD parameters",
+      "metrics": {
+        "cases": 8,
+        "backend_configs": 4,
+        "compared_bag_invocations": 444,
+        "compared_id_invocations": 856,
+        "worst_relative_error": 2.879076858442748e-14
+      }
+    },
+    {
+      "name": "float32-five-step-parameter-tolerance",
+      "passed": true,
+      "detail": "5 process-worker mean-bag steps; worst parameter relative error 0.000e+00 (limit 1e-6)",
+      "metrics": {
+        "steps": 5,
+        "dim": 16,
+        "vocab_size": 128,
+        "worst_parameter_relative_error": 0.0,
+        "worst_output_relative_error": 0.0,
+        "required_parameter_relative_error": 1e-06
+      }
+    },
+    {
+      "name": "compact-exact-table-memory",
+      "passed": true,
+      "detail": "dim=16 float32, 12000 exact IDs: compact table / embedding payload = 1.3398 (limit 1.4)",
+      "metrics": {
+        "unique_ids": 12000,
+        "dim": 16,
+        "dtype_bytes": 4,
+        "embedding_bytes": 768000,
+        "table_bytes": 1028972,
+        "overhead_ratio": 1.3398072916666666,
+        "capacity_slots": 17243,
+        "probe_steps": 126822,
+        "resize_count": 25,
+        "required_ratio": 1.4
+      }
+    },
+    {
+      "name": "throughput-and-memory-gates",
+      "passed": true,
+      "detail": "process-native sparse/dense speedup=4.781x (required >=2.0); compact ratio=1.1712 (limit <=1.4)",
+      "metrics": {
+        "speedup": 4.7806990867489025,
+        "required_speedup": 2.0,
+        "sparse_bags_per_second": 48789.93419083995,
+        "dense_bags_per_second": 10205.606608053504,
+        "sparse_per_step_seconds": 0.16396824739931617,
+        "dense_per_step_seconds": 0.783882850597729,
+        "compact_storage_ratio": 1.1712291666666668,
+        "required_compact_ratio": 1.4,
+        "benchmark_report": "artifacts/benchmark-acceptance.json",
+        "benchmark_log": "artifacts/acceptance-benchmark.log"
+      }
+    }
+  ]
+}
