@@ -1,0 +1,627 @@
+{
+  "schema": "distill-shard-acceptance-v1",
+  "uid": "5-0018",
+  "generated_at": "2026-12-10T23:07:34Z",
+  "passed": true,
+  "tolerance": 1e-06,
+  "environment": {
+    "python": "3.12.3",
+    "executable": "/usr/bin/python3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_count": 16,
+    "numpy": "2.5.5",
+    "torch": null,
+    "native_library_exists": true
+  },
+  "checks": [
+    {
+      "name": "late teacher shard is invisible until confirmed",
+      "status": "passed",
+      "duration_seconds": 0.000255,
+      "details": {
+        "blocked_error": "Teacher outputs are not confirmed for samples: sample_027, sample_029, sample_025, sample_024, sample_026, sample_031, sample_028, sample_030. Pending samples: sample_027, sample_029, sample_025, sample_024, sample_026, sample_031, sample_028, sample_030.",
+        "parameter_fingerprint_unchanged": {
+          "w1": -3.7187367245542724,
+          "b1": 0.0,
+          "w2": -0.5238267886331089,
+          "b2": 0.0
+        },
+        "registry_summary_after_confirm": {
+          "num_classes": 8,
+          "confirmed_shards": 4,
+          "pending_shards": 0,
+          "empty_shards": 1,
+          "confirmed_samples": 32,
+          "pending_samples": 0,
+          "delivery_events": 5,
+          "duplicate_deliveries": 0
+        }
+      }
+    },
+    {
+      "name": "student logits, two-layer gradients, and KD loss match float64 oracle",
+      "status": "passed",
+      "duration_seconds": 0.294445,
+      "details": {
+        "temperatures": {
+          "1e-06": {
+            "oracle_backend": "centralized-numpy-float64",
+            "torch_available": false,
+            "backends": {
+              "numpy-float64": {
+                "active_backend": "numpy-float64",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "w2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-single-fused": {
+                "active_backend": "native:distill-shard-kd-kernel-1",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 2.6469779601696886e-23,
+                      "relative_l2": 1.1109924450928812e-16
+                    },
+                    "b1": {
+                      "max_abs": 1.3234889800848443e-23,
+                      "relative_l2": 5.941232182893684e-17
+                    },
+                    "w2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-parallel-shards": {
+                "active_backend": "native-parallel-shards:distill-shard-kd-kernel-1:4workers",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 2.117582368135751e-22,
+                    "relative_l2": 1.693999511535367e-16
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 2.6469779601696886e-23,
+                      "relative_l2": 1.6034545787583462e-16
+                    },
+                    "b1": {
+                      "max_abs": 2.6469779601696886e-23,
+                      "relative_l2": 1.6378846811298792e-16
+                    },
+                    "w2": {
+                      "max_abs": 5.293955920339377e-23,
+                      "relative_l2": 1.0462982707257824e-16
+                    },
+                    "b2": {
+                      "max_abs": 1.0587911840678754e-22,
+                      "relative_l2": 2.1014788464589822e-16
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              }
+            }
+          },
+          "0.5": {
+            "oracle_backend": "centralized-numpy-float64",
+            "torch_available": false,
+            "backends": {
+              "numpy-float64": {
+                "active_backend": "numpy-float64",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "w2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-single-fused": {
+                "active_backend": "native:distill-shard-kd-kernel-1",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 1.1102230246251565e-16,
+                    "relative_l2": 1.5311036308719482e-16
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 1.3877787807814457e-17,
+                      "relative_l2": 1.6608648385756988e-16
+                    },
+                    "b1": {
+                      "max_abs": 1.3877787807814457e-17,
+                      "relative_l2": 1.261686493795596e-16
+                    },
+                    "w2": {
+                      "max_abs": 1.3877787807814457e-17,
+                      "relative_l2": 1.1731986038375551e-16
+                    },
+                    "b2": {
+                      "max_abs": 6.938893903907228e-18,
+                      "relative_l2": 5.272039885874306e-17
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-parallel-shards": {
+                "active_backend": "native-parallel-shards:distill-shard-kd-kernel-1:4workers",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 1.1102230246251565e-16,
+                    "relative_l2": 1.5311036308719482e-16
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 1.3877787807814457e-17,
+                      "relative_l2": 1.8635236848917165e-16
+                    },
+                    "b1": {
+                      "max_abs": 6.938893903907228e-18,
+                      "relative_l2": 1.151318908242121e-16
+                    },
+                    "w2": {
+                      "max_abs": 2.7755575615628914e-17,
+                      "relative_l2": 1.8095436125995495e-16
+                    },
+                    "b2": {
+                      "max_abs": 2.7755575615628914e-17,
+                      "relative_l2": 2.0338292416663546e-16
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              }
+            }
+          },
+          "10.0": {
+            "oracle_backend": "centralized-numpy-float64",
+            "torch_available": false,
+            "backends": {
+              "numpy-float64": {
+                "active_backend": "numpy-float64",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "w2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-single-fused": {
+                "active_backend": "native:distill-shard-kd-kernel-1",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 8.326672684688674e-17,
+                      "relative_l2": 2.413874606437718e-16
+                    },
+                    "b1": {
+                      "max_abs": 5.551115123125783e-17,
+                      "relative_l2": 2.7246048141892535e-16
+                    },
+                    "w2": {
+                      "max_abs": 1.6653345369377348e-16,
+                      "relative_l2": 2.2487075143242256e-16
+                    },
+                    "b2": {
+                      "max_abs": 1.3877787807814457e-16,
+                      "relative_l2": 3.7102381614625297e-16
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-parallel-shards": {
+                "active_backend": "native-parallel-shards:distill-shard-kd-kernel-1:4workers",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 8.326672684688674e-17,
+                      "relative_l2": 2.612548916446776e-16
+                    },
+                    "b1": {
+                      "max_abs": 1.1102230246251565e-16,
+                      "relative_l2": 4.1397448986444543e-16
+                    },
+                    "w2": {
+                      "max_abs": 1.1102230246251565e-16,
+                      "relative_l2": 2.4938967222542075e-16
+                    },
+                    "b2": {
+                      "max_abs": 1.1102230246251565e-16,
+                      "relative_l2": 3.1815029761628357e-16
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              }
+            }
+          },
+          "1000000.0": {
+            "oracle_backend": "centralized-numpy-float64",
+            "torch_available": false,
+            "backends": {
+              "numpy-float64": {
+                "active_backend": "numpy-float64",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b1": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "w2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    },
+                    "b2": {
+                      "max_abs": 0.0,
+                      "relative_l2": 0.0
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-single-fused": {
+                "active_backend": "native:distill-shard-kd-kernel-1",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 7.275957614183426e-12,
+                      "relative_l2": 2.4856561870467355e-16
+                    },
+                    "b1": {
+                      "max_abs": 7.275957614183426e-12,
+                      "relative_l2": 3.4985530034044287e-16
+                    },
+                    "w2": {
+                      "max_abs": 8.185452315956354e-12,
+                      "relative_l2": 2.707662033468708e-16
+                    },
+                    "b2": {
+                      "max_abs": 7.275957614183426e-12,
+                      "relative_l2": 2.6674199534790847e-16
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              },
+              "native-parallel-shards": {
+                "active_backend": "native-parallel-shards:distill-shard-kd-kernel-1:4workers",
+                "metrics_against_independent_oracle": {
+                  "loss": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "student_logits": {
+                    "max_abs": 0.0,
+                    "relative_l2": 0.0
+                  },
+                  "gradients": {
+                    "w1": {
+                      "max_abs": 1.0913936421275139e-11,
+                      "relative_l2": 2.7423765950162023e-16
+                    },
+                    "b1": {
+                      "max_abs": 7.275957614183426e-12,
+                      "relative_l2": 3.0959872562172714e-16
+                    },
+                    "w2": {
+                      "max_abs": 1.4551915228366852e-11,
+                      "relative_l2": 3.212595995728105e-16
+                    },
+                    "b2": {
+                      "max_abs": 1.8189894035458565e-11,
+                      "relative_l2": 5.703183755750412e-16
+                    }
+                  },
+                  "reference_backend": "centralized-numpy-float64"
+                }
+              }
+            }
+          }
+        },
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "name": "sample IDs and teacher outputs stay aligned under reordering",
+      "status": "passed",
+      "duration_seconds": 0.001037,
+      "details": {
+        "row_reordering": "reverse student rows and independent shard row permutations",
+        "aligned_student_output_max_abs": 0.0,
+        "reordered_batch_metrics": {
+          "loss": {
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "gradients": {
+            "w1": {
+              "max_abs": 1.1102230246251565e-16,
+              "relative_l2": 1.73957840882659e-16
+            },
+            "b1": {
+              "max_abs": 2.7755575615628914e-17,
+              "relative_l2": 1.4184780448428288e-16
+            },
+            "w2": {
+              "max_abs": 1.1102230246251565e-16,
+              "relative_l2": 2.081963245494904e-16
+            },
+            "b2": {
+              "max_abs": 6.938893903907228e-17,
+              "relative_l2": 1.9221123363051747e-16
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "omitted classes expand correctly and probabilities are not clipped",
+      "status": "passed",
+      "duration_seconds": 0.000471,
+      "details": {
+        "expanded_negative_inf_cells": 80,
+        "expected_omitted_cells": 80,
+        "probability_sum_max_error": {
+          "teacher": 1.1102230246251565e-16,
+          "student": 2.220446049250313e-16
+        },
+        "omitted_class_student_logit_gradient_max_abs": 0.07385312981820401,
+        "probability_clipping_used": false
+      }
+    },
+    {
+      "name": "empty teacher shard is a no-op and preserves parity",
+      "status": "passed",
+      "duration_seconds": 0.000893,
+      "details": {
+        "empty_shard_count": 1,
+        "equivalence_metrics": {
+          "loss": {
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "student_logits": {
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "gradients": {
+            "w1": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "b1": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "w2": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "b2": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "reference_backend": null
+        }
+      }
+    },
+    {
+      "name": "checkpoint recovery and idempotent teacher replay preserve trajectory",
+      "status": "passed",
+      "duration_seconds": 0.005759,
+      "details": {
+        "checkpoint": "/home/hj/userfeedback2/uid5-0018/artifacts/distill-checkpoint-s8viazdu/checkpoint",
+        "duplicate_teacher_replays": 5,
+        "b1_metrics": {
+          "loss": {
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "student_logits": {
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "gradients": {
+            "w1": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "b1": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "w2": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "b2": {
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "reference_backend": null
+        },
+        "final_parameter_max_abs_difference": {
+          "w1": 0.0,
+          "b1": 0.0,
+          "w2": 0.0,
+          "b2": 0.0
+        },
+        "restored_step": 2
+      }
+    },
+    {
+      "name": "2x throughput and below 30% additional resource gates",
+      "status": "passed",
+      "duration_seconds": 15.096098,
+      "details": {
+        "speedup_median": 4.1647112783674665,
+        "speedup_best": 3.0759395314392872,
+        "speedup_min": 3.0759395314392872,
+        "baseline_median_ms": 235.49695599649567,
+        "optimized_median_ms": 56.5458060009405,
+        "rss_overhead_ratio": 0.0,
+        "gates": {
+          "speedup_median_at_least_2": true,
+          "speedup_best_at_least_2": true,
+          "speedup_median_stable_at_least_1_5": true,
+          "rss_overhead_below_30_percent": true,
+          "numerical_parity_1e-6": true
+        },
+        "report_path": "/home/hj/userfeedback2/uid5-0018/artifacts/benchmark-report.json"
+      }
+    }
+  ],
+  "benchmark": {
+    "speedup_median": 4.1647112783674665,
+    "speedup_best": 3.0759395314392872,
+    "speedup_min": 3.0759395314392872,
+    "baseline_median_ms": 235.49695599649567,
+    "optimized_median_ms": 56.5458060009405,
+    "rss_overhead_ratio": 0.0,
+    "gates": {
+      "speedup_median_at_least_2": true,
+      "speedup_best_at_least_2": true,
+      "speedup_median_stable_at_least_1_5": true,
+      "rss_overhead_below_30_percent": true,
+      "numerical_parity_1e-6": true
+    },
+    "report_path": "/home/hj/userfeedback2/uid5-0018/artifacts/benchmark-report.json"
+  }
+}

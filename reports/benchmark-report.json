@@ -1,0 +1,71 @@
+{
+  "schema": "distill-shard-benchmark-v1",
+  "timestamp": "2026-12-10T23:07:34Z",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_count": 16,
+    "numpy": "2.5.5",
+    "native_version": "distill-shard-kd-kernel-1",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "workload": {
+    "samples": 8192,
+    "input_dim": 128,
+    "hidden_dim": 256,
+    "num_classes": 64,
+    "temperature": 10.0,
+    "group_count": 8,
+    "worker_count": 8,
+    "rounds": 31,
+    "warmup": 5,
+    "seed": 50018
+  },
+  "baseline_full_logits_numpy": {
+    "median_ms": 235.49695599649567,
+    "mean_ms": 274.1870231303995,
+    "min_ms": 87.28123300534207,
+    "samples_per_second_median": 34786.01226642565
+  },
+  "optimized_confirmed_shard_native_parallel": {
+    "median_ms": 56.5458060009405,
+    "mean_ms": 49.85352825737679,
+    "min_ms": 28.375471010804176,
+    "samples_per_second_median": 144873.69761541195,
+    "native_workspace_bytes_estimate": 67108864
+  },
+  "speedup_median": 4.1647112783674665,
+  "speedup_min": 3.0759395314392872,
+  "throughput_ratio_median": 4.1647112783674665,
+  "memory": {
+    "baseline_peak_rss_kb": 173176,
+    "optimized_peak_rss_kb": 136412,
+    "rss_overhead_ratio": 0.0,
+    "input_and_parameter_bytes": 12976128,
+    "native_workspace_bytes_estimate": 67108864,
+    "workspace_overhead_ratio_vs_inputs": 5.171717171717172,
+    "gate_threshold": 0.3
+  },
+  "parity": {
+    "loss_abs": 0.0,
+    "logits_max_abs": 0.0,
+    "gradients_max_abs": {
+      "w1": 2.168404344971009e-18,
+      "b1": 1.8214596497756474e-17,
+      "w2": 8.673617379884035e-18,
+      "b2": 9.020562075079397e-17
+    }
+  },
+  "gates": {
+    "speedup_median_at_least_2": true,
+    "speedup_best_at_least_2": true,
+    "speedup_median_stable_at_least_1_5": true,
+    "rss_overhead_below_30_percent": true,
+    "numerical_parity_1e-6": true
+  },
+  "passed": true
+}

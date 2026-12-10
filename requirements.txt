@@ -1,0 +1,5 @@
+numpy>=1.24
+pytest>=8.0
+# Optional independent float64 autograd oracle used by the acceptance suite
+# when PyTorch is already installed in the environment.
+torch>=2.0; platform_machine == "x86_64"
