@@ -1,0 +1,11 @@
+{
+  "candidate_edges": 34519,
+  "dense_cost_bytes": 5529600,
+  "gate_ratio_max": 0.4,
+  "max_rss_kb": 157600,
+  "measurement": "maximum simultaneous blocked pairwise-cost working buffers",
+  "passed": true,
+  "streaming_block_bytes": 1728000,
+  "streaming_block_ratio_to_dense_cost": 0.3125,
+  "tracemalloc_peak_bytes_including_candidate_graph_and_runtime": 21054522
+}

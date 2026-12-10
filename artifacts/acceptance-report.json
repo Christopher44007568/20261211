@@ -1,0 +1,77 @@
+{
+  "checks": {
+    "correctness": {
+      "cases": 3,
+      "duplicate_tie_identity_edges_stable": true,
+      "duplicate_tie_unit_scale_relative_error": 0.0,
+      "max_cost_relative_error": 4.440892098500626e-16,
+      "max_gradient_relative_error": 6.808789643208968e-17,
+      "max_permutation_plan_absolute_difference": 2.0122792321330962e-16,
+      "max_plan_relative_error": 1.5265566588595902e-16,
+      "passed": true
+    },
+    "unit_tests": {
+      "errors": 0,
+      "failures": 0,
+      "log": "artifacts/unit-test.log",
+      "passed": true,
+      "tests_run": 10
+    }
+  },
+  "component": "batch-ot-allocator",
+  "gates": {
+    "memory": {
+      "candidate_edges": 34519,
+      "dense_cost_bytes": 5529600,
+      "gate_ratio_max": 0.4,
+      "max_rss_kb": 157600,
+      "measurement": "maximum simultaneous blocked pairwise-cost working buffers",
+      "passed": true,
+      "streaming_block_bytes": 1728000,
+      "streaming_block_ratio_to_dense_cost": 0.3125,
+      "tracemalloc_peak_bytes_including_candidate_graph_and_runtime": 21054522
+    },
+    "performance": {
+      "baseline_median_ms": 2701.2084309972124,
+      "baseline_pairs_per_second_median": 255885.47409680186,
+      "baseline_samples_ms": [
+        3626.262622012291,
+        2701.2084309972124,
+        2675.8001239941223
+      ],
+      "cost_relative_difference": 1.5943024678222173e-11,
+      "gate_cost_relative_max": 1e-06,
+      "gate_speedup_min": 1.6,
+      "passed": true,
+      "sharded_median_ms": 591.6411490034079,
+      "sharded_pairs_per_second_median": 1168275.7380285235,
+      "sharded_samples_ms": [
+        571.8053869932191,
+        602.0124089991441,
+        591.6411490034079
+      ],
+      "speedup_median": 4.565619608350894,
+      "throughput_ratio_pairs_per_second": 4.565619608350895,
+      "workload": {
+        "d": 32,
+        "iters": 3,
+        "n_a": 960,
+        "n_b": 720,
+        "warmup": 1
+      }
+    }
+  },
+  "generated_at_utc": "2026-12-10T17:14:31.089934+00:00",
+  "overall_passed": true,
+  "python": "3.12.3",
+  "requirements": {
+    "collision_handling": "exact sparse transportation LP plus reduced-cost certification",
+    "duplicate_weights": "marginals summed once and balanced LP constraints preserve totals",
+    "memory_ratio_max": 0.4,
+    "permutation_semantics": "canonical stable IDs/content order and mapped sparse plan",
+    "relative_error_max": 1e-06,
+    "tail_samples": "all positive marginals retained; sparse basic support has N+M-1 edges",
+    "throughput_speedup_min": 1.6
+  },
+  "uid": "5-0003"
+}

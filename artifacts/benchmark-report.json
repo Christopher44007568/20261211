@@ -1,0 +1,29 @@
+{
+  "baseline_median_ms": 2701.2084309972124,
+  "baseline_pairs_per_second_median": 255885.47409680186,
+  "baseline_samples_ms": [
+    3626.262622012291,
+    2701.2084309972124,
+    2675.8001239941223
+  ],
+  "cost_relative_difference": 1.5943024678222173e-11,
+  "gate_cost_relative_max": 1e-06,
+  "gate_speedup_min": 1.6,
+  "passed": true,
+  "sharded_median_ms": 591.6411490034079,
+  "sharded_pairs_per_second_median": 1168275.7380285235,
+  "sharded_samples_ms": [
+    571.8053869932191,
+    602.0124089991441,
+    591.6411490034079
+  ],
+  "speedup_median": 4.565619608350894,
+  "throughput_ratio_pairs_per_second": 4.565619608350895,
+  "workload": {
+    "d": 32,
+    "iters": 3,
+    "n_a": 960,
+    "n_b": 720,
+    "warmup": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "candidate_edges": 34519,
+  "converged": true,
+  "cost": 0.8181384047574003,
+  "d": 32,
+  "dense_cost_bytes": 5529600,
+  "gradients": false,
+  "iters": 3,
+  "max_rss_kb": 157600,
+  "mean_ms": 0.0,
+  "median_ms": 0.0,
+  "min_ms": 0.0,
+  "min_reduced_cost": -1.1102230246251565e-16,
+  "mode": "sharded",
+  "n_a": 960,
+  "n_b": 720,
+  "nnz": 1679,
+  "pairs_per_second_median": null,
+  "rounds": 4,
+  "samples_ms": [
+    0.0
+  ],
+  "streaming_block_bytes": 1728000,
+  "streaming_block_ratio_to_dense_cost": 0.3125,
+  "tracemalloc_peak_bytes": 21054522,
+  "tracemalloc_peak_ratio_to_dense_cost": 3.807603081597222,
+  "warmup": 1
+}

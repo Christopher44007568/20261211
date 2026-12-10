@@ -1,0 +1,27 @@
+{
+  "cost": 0.8181384047414573,
+  "cost_matrix_bytes": 5529600,
+  "d": 32,
+  "dense_cost_bytes": 5529600,
+  "iters": 3,
+  "max_rss_kb": 1000040,
+  "mean_ms": 3001.090392334542,
+  "median_ms": 2701.2084309972124,
+  "method": "scipy.optimize.linprog-highs-float64",
+  "min_ms": 2675.8001239941223,
+  "mode": "baseline",
+  "n_a": 960,
+  "n_b": 720,
+  "nnz": 691200,
+  "pairs_per_second_median": 255885.47409680186,
+  "samples_ms": [
+    3626.262622012291,
+    2701.2084309972124,
+    2675.8001239941223
+  ],
+  "streaming_block_bytes": 1728000,
+  "streaming_block_ratio_to_dense_cost": 0.3125,
+  "tracemalloc_peak_bytes": null,
+  "tracemalloc_peak_ratio_to_dense_cost": null,
+  "warmup": 1
+}
