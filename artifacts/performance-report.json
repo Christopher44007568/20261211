@@ -1,0 +1,93 @@
+{
+  "schema": "advbind-performance-acceptance-v1",
+  "workload": {
+    "samples": 128,
+    "input_dim": 8,
+    "hidden_dim": 16,
+    "classes": 4,
+    "epsilon": 0.05,
+    "learning_rate": 0.02,
+    "microbatch_size": 32,
+    "warmup_steps": 5,
+    "measured_steps": 20,
+    "repeats": 5,
+    "seed": 20261211
+  },
+  "metric": "samples_per_hour = completed samples / summed measured step seconds * 3600",
+  "memory_metric": "max worker ru_maxrss KiB ratio; CUDA max allocated is used when available",
+  "worker_counts": [
+    2,
+    4,
+    8
+  ],
+  "gates": [
+    {
+      "workers": 2,
+      "normal_samples_per_hour": 519367844.6604275,
+      "adversarial_samples_per_hour": 442399333.46236354,
+      "throughput_ratio": 0.8518034722608069,
+      "required_throughput_ratio": 0.75,
+      "throughput_passed": true,
+      "normal_max_worker_rss_kib": 320020,
+      "adversarial_max_worker_rss_kib": 321176,
+      "memory_ratio_rss": 1.0036122742328604,
+      "required_memory_ratio": 1.15,
+      "memory_passed": true,
+      "binding_passed": true,
+      "normal_step_seconds_median": 0.0008577770058764145,
+      "adversarial_step_seconds_median": 0.000925821004784666,
+      "passed": true
+    },
+    {
+      "workers": 4,
+      "normal_samples_per_hour": 520123525.73717284,
+      "adversarial_samples_per_hour": 488372614.09281886,
+      "throughput_ratio": 0.9389550557257464,
+      "required_throughput_ratio": 0.75,
+      "throughput_passed": true,
+      "normal_max_worker_rss_kib": 320628,
+      "adversarial_max_worker_rss_kib": 321136,
+      "memory_ratio_rss": 1.001584390633382,
+      "required_memory_ratio": 1.15,
+      "memory_passed": true,
+      "binding_passed": true,
+      "normal_step_seconds_median": 0.0008677470032125711,
+      "adversarial_step_seconds_median": 0.0009389869956066832,
+      "passed": true
+    },
+    {
+      "workers": 8,
+      "normal_samples_per_hour": 359642358.1509441,
+      "adversarial_samples_per_hour": 330295714.2802717,
+      "throughput_ratio": 0.9184004797945534,
+      "required_throughput_ratio": 0.75,
+      "throughput_passed": true,
+      "normal_max_worker_rss_kib": 320504,
+      "adversarial_max_worker_rss_kib": 321844,
+      "memory_ratio_rss": 1.0041809150587824,
+      "required_memory_ratio": 1.15,
+      "memory_passed": true,
+      "binding_passed": true,
+      "normal_step_seconds_median": 0.0012301850074436516,
+      "adversarial_step_seconds_median": 0.001345071999821812,
+      "passed": true
+    }
+  ],
+  "worst_throughput_ratio": 0.8518034722608069,
+  "worst_memory_ratio_rss": 1.0041809150587824,
+  "all_passed": true,
+  "raw_reports": {
+    "2": {
+      "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-normal-w2.json",
+      "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-adversarial-w2.json"
+    },
+    "4": {
+      "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-normal-w4.json",
+      "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-adversarial-w4.json"
+    },
+    "8": {
+      "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-normal-w8.json",
+      "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-adversarial-w8.json"
+    }
+  }
+}
