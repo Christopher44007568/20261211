@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distribution-free-tolerance-interval"
+version = "0.1.0"
+description = "Exact tie-aware distribution-free tolerance intervals built from order statistics"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Codex" }]
+
+[tool.setuptools.packages.find]
+include = ["tolerance_interval*"]
