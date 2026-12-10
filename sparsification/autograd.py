@@ -106,18 +106,56 @@ def sparse_apply_tokens(
             f"{tuple(token_scores.shape)} for {tokens.shape[0]} tokens"
         )
 
-    num_tokens, features = tokens.shape
+    num_tokens = tokens.shape[0]
     k_eff = min(int(k), num_tokens)
-    output = torch.zeros_like(tokens)
     if k_eff == 0:
-        if residual:
-            return tokens + output
-        # Multiplying by zero retains an autograd edge so empty activations and
-        # k=0 still produce a shape-correct gradient under backward().
-        return tokens * output
+        empty_selected = torch.empty((0,), dtype=torch.long, device=tokens.device)
+        return sparse_apply_selected_tokens(
+            tokens, empty_selected, fn, residual=residual
+        )
 
     _, selected = deterministic_topk(token_scores.detach(), k_eff)
-    compact_input = tokens[selected]
+    return sparse_apply_selected_tokens(
+        tokens, selected, fn, residual=residual
+    )
+
+
+def sparse_apply_selected_tokens(
+    tokens: torch.Tensor,
+    selected_indices: torch.Tensor,
+    fn: torch.nn.Module,
+    residual: bool = False,
+) -> torch.Tensor:
+    """Run ``fn`` on token rows addressed by explicit global indices.
+
+    This is the integration point for sharded selection: a worker merge can
+    produce ``selected_indices`` first, and the compact forward/scatter
+    backward then consume those exact indices. Indices are treated as
+    non-differentiable selection metadata.
+    """
+    if tokens.ndim != 2:
+        raise ValueError(
+            f"tokens must be 2-D (num_tokens, features), got {tuple(tokens.shape)}"
+        )
+    if selected_indices.ndim != 1 or selected_indices.dtype != torch.long:
+        raise ValueError(
+            "selected_indices must be a 1-D int64 tensor, got "
+            f"shape {tuple(selected_indices.shape)} dtype {selected_indices.dtype}"
+        )
+
+    num_tokens, features = tokens.shape
+    output = torch.zeros_like(tokens)
+    if selected_indices.numel() == 0:
+        if residual:
+            return tokens + output
+        return tokens * output
+
+    if bool(torch.any(selected_indices < 0)) or bool(
+        torch.any(selected_indices >= num_tokens)
+    ):
+        raise IndexError("selected_indices contains an out-of-range token index")
+
+    compact_input = tokens[selected_indices]
     compact_result = fn(compact_input)
     if compact_result.shape != compact_input.shape:
         raise ValueError(
@@ -129,7 +167,7 @@ def sparse_apply_tokens(
     # keeping autograd support and exact source-to-output index correspondence.
     output.scatter_add_(
         0,
-        selected.view(-1, 1).expand(-1, features),
+        selected_indices.view(-1, 1).expand(-1, features),
         compact_result,
     )
     if residual:

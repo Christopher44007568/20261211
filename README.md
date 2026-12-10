@@ -16,7 +16,7 @@ python -m pytest -q
 python benchmarks/benchmark_sparse.py --threads 8
 ```
 
-测试包含 41 个用例，覆盖空激活、短尾、同分、worker 乱序、重复索引、逐索引
+测试包含 42 个用例，覆盖空激活、短尾、同分、worker 乱序、重复索引、逐索引
 梯度、残差低分梯度、gradcheck 和 gloo 双 rank 分布式合并。
 
 ## 基本用法

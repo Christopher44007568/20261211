@@ -11,6 +11,7 @@ from .autograd import (
     TopKMask,
     SparseTopK,
     sparse_apply_tokens,
+    sparse_apply_selected_tokens,
     sparse_topk_mask,
     sparse_work_ratio,
 )
@@ -29,6 +30,7 @@ __all__ = [
     "TopKMask",
     "sparse_topk_mask",
     "sparse_apply_tokens",
+    "sparse_apply_selected_tokens",
     "sparse_work_ratio",
     "SparseTopK",
     "local_candidates",
