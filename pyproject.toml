@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exposure-audit"
+version = "1.0.0"
+description = "Deterministic recommendation exposure-bias audit with sliding windows and IPS correction"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Feedback UID 5-0079" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["exposure_audit"]
+
+[tool.unittest]
+start-dir = "tests"
