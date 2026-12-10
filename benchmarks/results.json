@@ -1,0 +1,14 @@
+{
+  "tokens": 4096,
+  "features": 1024,
+  "hidden": 4096,
+  "k": 1638,
+  "work_ratio": 0.39990234375,
+  "dense_ms": 145.2469,
+  "sparse_ms": 58.9907,
+  "selection_scatter_ms": 0.5256,
+  "speedup": 2.462,
+  "repeats": 30,
+  "warmup": 10,
+  "threads": 8
+}
