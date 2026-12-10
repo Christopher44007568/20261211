@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.o
+*.so
+build/
+*.egg-info/
+.ninja_deps
+.ninja_log
