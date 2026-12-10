@@ -1,0 +1,10 @@
+[package]
+name = "commit-graph-stream"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming, bounded-memory parser for Git commit-graph files"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = true
