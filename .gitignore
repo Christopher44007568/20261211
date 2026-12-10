@@ -1,0 +1,4 @@
+*.o
+elfnote-dump
+elfnote-bench-*
+__pycache__/
