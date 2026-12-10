@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockprecond"
+version = "0.1.0"
+description = "Deterministic blocked-matrix preconditioned optimizer with sparse shards and failure recovery"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+blockprecond = "blockprecond.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["blockprecond*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
