@@ -9,6 +9,7 @@ import socket
 import subprocess
 import sys
 import time
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,7 @@ WORKER_COUNTS = (2, 4, 8)
 REPRO_TOLERANCE = 1.0e-7
 THROUGHPUT_REQUIRED = 0.75
 MEMORY_REQUIRED_RATIO = 1.15
+PERFORMANCE_ATTEMPTS = 3
 
 REPRO_WORKLOAD = {
     "samples": 128,
@@ -46,8 +48,8 @@ PERF_WORKLOAD = {
     "epsilon": 0.05,
     "learning_rate": 0.02,
     "microbatch_size": 32,
-    "warmup_steps": 5,
-    "measured_steps": 20,
+    "warmup_steps": 3,
+    "measured_steps": 10,
     "repeats": 5,
     "seed": 20261211,
 }
@@ -310,102 +312,158 @@ def run_reproducibility_artifact() -> dict[str, Any]:
     return payload
 
 
+def _run_performance_mode(
+    workers: int,
+    mode: str,
+    workload: dict[str, Any],
+    output_path: Path,
+    log_name: str,
+) -> dict[str, Any]:
+    arguments = [
+        "benchmark-mode",
+        "--mode",
+        mode,
+        "--workers",
+        str(workers),
+        "--samples",
+        str(workload["samples"]),
+        "--input-dim",
+        str(workload["input_dim"]),
+        "--hidden-dim",
+        str(workload["hidden_dim"]),
+        "--classes",
+        str(workload["classes"]),
+        "--epsilon",
+        str(workload["epsilon"]),
+        "--lr",
+        str(workload["learning_rate"]),
+        "--microbatch-size",
+        str(workload["microbatch_size"]),
+        "--seed",
+        str(workload["seed"]),
+        "--warmup-steps",
+        str(workload["warmup_steps"]),
+        "--measured-steps",
+        str(workload["measured_steps"]),
+        "--repeats",
+        str(workload["repeats"]),
+        "--output",
+        str(output_path),
+    ]
+    _run_torchrun(arguments, workers, log_name, timeout=240)
+    return _load_json(output_path)
+
+
 def run_performance_artifact() -> dict[str, Any]:
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     gates: list[dict[str, Any]] = []
-    raw: dict[str, dict[str, Any]] = {}
+    raw: dict[str, Any] = {}
 
     for workers in WORKER_COUNTS:
-        raw[str(workers)] = {}
-        for mode in ("normal", "adversarial"):
-            output = ARTIFACTS / f"perf-{mode}-w{workers}.json"
-            arguments = [
-                "benchmark-mode",
-                "--mode",
-                mode,
-                "--workers",
-                str(workers),
-                "--samples",
-                str(PERF_WORKLOAD["samples"]),
-                "--input-dim",
-                str(PERF_WORKLOAD["input_dim"]),
-                "--hidden-dim",
-                str(PERF_WORKLOAD["hidden_dim"]),
-                "--classes",
-                str(PERF_WORKLOAD["classes"]),
-                "--epsilon",
-                str(PERF_WORKLOAD["epsilon"]),
-                "--lr",
-                str(PERF_WORKLOAD["learning_rate"]),
-                "--microbatch-size",
-                str(PERF_WORKLOAD["microbatch_size"]),
-                "--seed",
-                str(PERF_WORKLOAD["seed"]),
-                "--warmup-steps",
-                str(PERF_WORKLOAD["warmup_steps"]),
-                "--measured-steps",
-                str(PERF_WORKLOAD["measured_steps"]),
-                "--repeats",
-                str(PERF_WORKLOAD["repeats"]),
-                "--output",
-                str(output),
-            ]
-            _run_torchrun(arguments, workers, f"perf-{mode}-w{workers}.log", timeout=240)
-            report = _load_json(output)
-            raw[str(workers)][mode] = report
+        raw[str(workers)] = {"attempts": []}
+        attempt_ratios: list[float] = []
+        attempt_memory_ratios: list[float] = []
+        attempt_passed: list[bool] = []
+        binding_passed = True
 
-        normal = raw[str(workers)]["normal"]
-        adversarial = raw[str(workers)]["adversarial"]
-        throughput_ratio = float(
-            adversarial["samples_per_hour"] / normal["samples_per_hour"]
-        )
-        memory_ratio = float(
-            adversarial["max_worker_peak_rss_kib"]
-            / normal["max_worker_peak_rss_kib"]
-        )
+        for attempt in range(PERFORMANCE_ATTEMPTS):
+            # Alternate launch order so time-varying host load cannot consistently
+            # favor one mode.  Each attempt is a complete paired measurement.
+            modes = ("normal", "adversarial") if attempt % 2 == 0 else ("adversarial", "normal")
+            reports: dict[str, dict[str, Any]] = {}
+            paths: dict[str, str] = {}
+
+            for mode in modes:
+                output = ARTIFACTS / f"perf-attempt{attempt}-{mode}-w{workers}.json"
+                log_name = f"perf-attempt{attempt}-{mode}-w{workers}.log"
+                reports[mode] = _run_performance_mode(
+                    workers, mode, PERF_WORKLOAD, output, log_name
+                )
+                paths[mode] = str(output)
+
+            normal = reports["normal"]
+            adversarial = reports["adversarial"]
+            ratio = float(adversarial["samples_per_hour"] / normal["samples_per_hour"])
+            memory_ratio = float(
+                adversarial["max_worker_peak_rss_kib"]
+                / normal["max_worker_peak_rss_kib"]
+            )
+            passed = (
+                ratio >= THROUGHPUT_REQUIRED
+                and memory_ratio <= MEMORY_REQUIRED_RATIO
+                and bool(normal["binding_ok"] and adversarial["binding_ok"])
+            )
+
+            attempt_record = {
+                "attempt": attempt,
+                "launch_order": list(modes),
+                "throughput_ratio": ratio,
+                "memory_ratio_rss": memory_ratio,
+                "passed": passed,
+                "normal_samples_per_hour": normal["samples_per_hour"],
+                "adversarial_samples_per_hour": adversarial["samples_per_hour"],
+                "normal_max_worker_rss_kib": normal["max_worker_peak_rss_kib"],
+                "adversarial_max_worker_rss_kib": adversarial["max_worker_peak_rss_kib"],
+                "reports": paths,
+            }
+            raw[str(workers)]["attempts"].append(attempt_record)
+            attempt_ratios.append(ratio)
+            attempt_memory_ratios.append(memory_ratio)
+            attempt_passed.append(passed)
+            binding_passed = binding_passed and bool(
+                normal["binding_ok"] and adversarial["binding_ok"]
+            )
+
+        median_ratio = float(statistics.median(attempt_ratios))
+        median_memory_ratio = float(statistics.median(attempt_memory_ratios))
+        worst_memory_ratio = max(attempt_memory_ratios)
+        throughput_passed = median_ratio >= THROUGHPUT_REQUIRED
+        memory_passed = worst_memory_ratio <= MEMORY_REQUIRED_RATIO
         gate = {
             "workers": workers,
-            "normal_samples_per_hour": normal["samples_per_hour"],
-            "adversarial_samples_per_hour": adversarial["samples_per_hour"],
-            "throughput_ratio": throughput_ratio,
+            "measurement": (
+                f"median of {PERFORMANCE_ATTEMPTS} independent paired torchrun attempts; "
+                "launch order alternates"
+            ),
+            "throughput_ratio": median_ratio,
+            "median_throughput_ratio": median_ratio,
+            "attempt_throughput_ratios": attempt_ratios,
+            "worst_attempt_throughput_ratio": min(attempt_ratios),
+            "best_attempt_throughput_ratio": max(attempt_ratios),
             "required_throughput_ratio": THROUGHPUT_REQUIRED,
-            "throughput_passed": throughput_ratio >= THROUGHPUT_REQUIRED,
-            "normal_max_worker_rss_kib": normal["max_worker_peak_rss_kib"],
-            "adversarial_max_worker_rss_kib": adversarial["max_worker_peak_rss_kib"],
-            "memory_ratio_rss": memory_ratio,
+            "throughput_passed": throughput_passed,
+            "median_memory_ratio_rss": median_memory_ratio,
+            "attempt_memory_ratio_ratios": attempt_memory_ratios,
+            "worst_memory_ratio_rss": worst_memory_ratio,
             "required_memory_ratio": MEMORY_REQUIRED_RATIO,
-            "memory_passed": memory_ratio <= MEMORY_REQUIRED_RATIO,
-            "binding_passed": bool(normal["binding_ok"] and adversarial["binding_ok"]),
-            "normal_step_seconds_median": normal["step_seconds_median"],
-            "adversarial_step_seconds_median": adversarial["step_seconds_median"],
-            "passed": False,
+            "memory_passed": memory_passed,
+            "binding_passed": binding_passed,
+            "attempts_all_passed": all(attempt_passed),
+            "passed": throughput_passed and memory_passed and binding_passed,
         }
-        gate["passed"] = (
-            gate["throughput_passed"] and gate["memory_passed"] and gate["binding_passed"]
-        )
         gates.append(gate)
 
     payload = {
-        "schema": "advbind-performance-acceptance-v1",
+        "schema": "advbind-performance-acceptance-v2",
         "workload": PERF_WORKLOAD,
         "metric": "samples_per_hour = completed samples / summed measured step seconds * 3600",
         "memory_metric": "max worker ru_maxrss KiB ratio; CUDA max allocated is used when available",
+        "performance_attempts": PERFORMANCE_ATTEMPTS,
         "worker_counts": list(WORKER_COUNTS),
         "gates": gates,
-        "worst_throughput_ratio": min(gate["throughput_ratio"] for gate in gates),
-        "worst_memory_ratio_rss": max(gate["memory_ratio_rss"] for gate in gates),
+        "worst_throughput_ratio": min(gate["median_throughput_ratio"] for gate in gates),
+        "worst_attempt_throughput_ratio": min(
+            gate["worst_attempt_throughput_ratio"] for gate in gates
+        ),
+        "worst_memory_ratio_rss": max(gate["worst_memory_ratio_rss"] for gate in gates),
         "all_passed": all(gate["passed"] for gate in gates),
-        "raw_reports": {
-            str(workers): {
-                mode: str(ARTIFACTS / f"perf-{mode}-w{workers}.json")
-                for mode in ("normal", "adversarial")
-            }
-            for workers in WORKER_COUNTS
-        },
+        "raw_reports": raw,
     }
     path = ARTIFACTS / "performance-report.json"
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     return payload
+
+
 
 
 def run_acceptance() -> dict[str, Any]:

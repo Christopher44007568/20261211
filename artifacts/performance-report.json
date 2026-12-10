@@ -1,5 +1,5 @@
 {
-  "schema": "advbind-performance-acceptance-v1",
+  "schema": "advbind-performance-acceptance-v2",
   "workload": {
     "samples": 128,
     "input_dim": 8,
@@ -8,13 +8,14 @@
     "epsilon": 0.05,
     "learning_rate": 0.02,
     "microbatch_size": 32,
-    "warmup_steps": 5,
-    "measured_steps": 20,
+    "warmup_steps": 3,
+    "measured_steps": 10,
     "repeats": 5,
     "seed": 20261211
   },
   "metric": "samples_per_hour = completed samples / summed measured step seconds * 3600",
   "memory_metric": "max worker ru_maxrss KiB ratio; CUDA max allocated is used when available",
+  "performance_attempts": 3,
   "worker_counts": [
     2,
     4,
@@ -23,71 +24,264 @@
   "gates": [
     {
       "workers": 2,
-      "normal_samples_per_hour": 519367844.6604275,
-      "adversarial_samples_per_hour": 442399333.46236354,
-      "throughput_ratio": 0.8518034722608069,
+      "measurement": "median of 3 independent paired torchrun attempts; launch order alternates",
+      "throughput_ratio": 0.8600703581628016,
+      "median_throughput_ratio": 0.8600703581628016,
+      "attempt_throughput_ratios": [
+        0.7994950150556448,
+        0.8798285460221268,
+        0.8600703581628016
+      ],
+      "worst_attempt_throughput_ratio": 0.7994950150556448,
+      "best_attempt_throughput_ratio": 0.8798285460221268,
       "required_throughput_ratio": 0.75,
       "throughput_passed": true,
-      "normal_max_worker_rss_kib": 320020,
-      "adversarial_max_worker_rss_kib": 321176,
-      "memory_ratio_rss": 1.0036122742328604,
+      "median_memory_ratio_rss": 1.000976513596074,
+      "attempt_memory_ratio_ratios": [
+        1.0030893536121672,
+        0.9980330251321757,
+        1.000976513596074
+      ],
+      "worst_memory_ratio_rss": 1.0030893536121672,
       "required_memory_ratio": 1.15,
       "memory_passed": true,
       "binding_passed": true,
-      "normal_step_seconds_median": 0.0008577770058764145,
-      "adversarial_step_seconds_median": 0.000925821004784666,
+      "attempts_all_passed": true,
       "passed": true
     },
     {
       "workers": 4,
-      "normal_samples_per_hour": 520123525.73717284,
-      "adversarial_samples_per_hour": 488372614.09281886,
-      "throughput_ratio": 0.9389550557257464,
+      "measurement": "median of 3 independent paired torchrun attempts; launch order alternates",
+      "throughput_ratio": 0.8965663242581963,
+      "median_throughput_ratio": 0.8965663242581963,
+      "attempt_throughput_ratios": [
+        0.7389517805809788,
+        0.9182469503055032,
+        0.8965663242581963
+      ],
+      "worst_attempt_throughput_ratio": 0.7389517805809788,
+      "best_attempt_throughput_ratio": 0.9182469503055032,
       "required_throughput_ratio": 0.75,
       "throughput_passed": true,
-      "normal_max_worker_rss_kib": 320628,
-      "adversarial_max_worker_rss_kib": 321136,
-      "memory_ratio_rss": 1.001584390633382,
+      "median_memory_ratio_rss": 1.0020863785715177,
+      "attempt_memory_ratio_ratios": [
+        1.0020995276062885,
+        1.0017871872422326,
+        1.0020863785715177
+      ],
+      "worst_memory_ratio_rss": 1.0020995276062885,
       "required_memory_ratio": 1.15,
       "memory_passed": true,
       "binding_passed": true,
-      "normal_step_seconds_median": 0.0008677470032125711,
-      "adversarial_step_seconds_median": 0.0009389869956066832,
+      "attempts_all_passed": false,
       "passed": true
     },
     {
       "workers": 8,
-      "normal_samples_per_hour": 359642358.1509441,
-      "adversarial_samples_per_hour": 330295714.2802717,
-      "throughput_ratio": 0.9184004797945534,
+      "measurement": "median of 3 independent paired torchrun attempts; launch order alternates",
+      "throughput_ratio": 0.8538918214187604,
+      "median_throughput_ratio": 0.8538918214187604,
+      "attempt_throughput_ratios": [
+        0.8143791680212646,
+        1.3301581983417934,
+        0.8538918214187604
+      ],
+      "worst_attempt_throughput_ratio": 0.8143791680212646,
+      "best_attempt_throughput_ratio": 1.3301581983417934,
       "required_throughput_ratio": 0.75,
       "throughput_passed": true,
-      "normal_max_worker_rss_kib": 320504,
-      "adversarial_max_worker_rss_kib": 321844,
-      "memory_ratio_rss": 1.0041809150587824,
+      "median_memory_ratio_rss": 1.0030579131303046,
+      "attempt_memory_ratio_ratios": [
+        1.0028968858477136,
+        1.0030579131303046,
+        1.0033476148244376
+      ],
+      "worst_memory_ratio_rss": 1.0033476148244376,
       "required_memory_ratio": 1.15,
       "memory_passed": true,
       "binding_passed": true,
-      "normal_step_seconds_median": 0.0012301850074436516,
-      "adversarial_step_seconds_median": 0.001345071999821812,
+      "attempts_all_passed": true,
       "passed": true
     }
   ],
-  "worst_throughput_ratio": 0.8518034722608069,
-  "worst_memory_ratio_rss": 1.0041809150587824,
+  "worst_throughput_ratio": 0.8538918214187604,
+  "worst_attempt_throughput_ratio": 0.7389517805809788,
+  "worst_memory_ratio_rss": 1.0033476148244376,
   "all_passed": true,
   "raw_reports": {
     "2": {
-      "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-normal-w2.json",
-      "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-adversarial-w2.json"
+      "attempts": [
+        {
+          "attempt": 0,
+          "launch_order": [
+            "normal",
+            "adversarial"
+          ],
+          "throughput_ratio": 0.7994950150556448,
+          "memory_ratio_rss": 1.0030893536121672,
+          "passed": true,
+          "normal_samples_per_hour": 549993175.091872,
+          "adversarial_samples_per_hour": 439716801.80057806,
+          "normal_max_worker_rss_kib": 319808,
+          "adversarial_max_worker_rss_kib": 320796,
+          "reports": {
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt0-normal-w2.json",
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt0-adversarial-w2.json"
+          }
+        },
+        {
+          "attempt": 1,
+          "launch_order": [
+            "adversarial",
+            "normal"
+          ],
+          "throughput_ratio": 0.8798285460221268,
+          "memory_ratio_rss": 0.9980330251321757,
+          "passed": true,
+          "normal_samples_per_hour": 570603446.3907241,
+          "adversarial_samples_per_hour": 502033200.59316534,
+          "normal_max_worker_rss_kib": 319272,
+          "adversarial_max_worker_rss_kib": 318644,
+          "reports": {
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt1-adversarial-w2.json",
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt1-normal-w2.json"
+          }
+        },
+        {
+          "attempt": 2,
+          "launch_order": [
+            "normal",
+            "adversarial"
+          ],
+          "throughput_ratio": 0.8600703581628016,
+          "memory_ratio_rss": 1.000976513596074,
+          "passed": true,
+          "normal_samples_per_hour": 581332080.3734593,
+          "adversarial_samples_per_hour": 499986490.5783278,
+          "normal_max_worker_rss_kib": 319504,
+          "adversarial_max_worker_rss_kib": 319816,
+          "reports": {
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt2-normal-w2.json",
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt2-adversarial-w2.json"
+          }
+        }
+      ]
     },
     "4": {
-      "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-normal-w4.json",
-      "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-adversarial-w4.json"
+      "attempts": [
+        {
+          "attempt": 0,
+          "launch_order": [
+            "normal",
+            "adversarial"
+          ],
+          "throughput_ratio": 0.7389517805809788,
+          "memory_ratio_rss": 1.0020995276062885,
+          "passed": false,
+          "normal_samples_per_hour": 508495415.3349635,
+          "adversarial_samples_per_hour": 375753592.57903564,
+          "normal_max_worker_rss_kib": 320072,
+          "adversarial_max_worker_rss_kib": 320744,
+          "reports": {
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt0-normal-w4.json",
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt0-adversarial-w4.json"
+          }
+        },
+        {
+          "attempt": 1,
+          "launch_order": [
+            "adversarial",
+            "normal"
+          ],
+          "throughput_ratio": 0.9182469503055032,
+          "memory_ratio_rss": 1.0017871872422326,
+          "passed": true,
+          "normal_samples_per_hour": 469259471.6659428,
+          "adversarial_samples_per_hour": 430896078.75922364,
+          "normal_max_worker_rss_kib": 320056,
+          "adversarial_max_worker_rss_kib": 320628,
+          "reports": {
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt1-adversarial-w4.json",
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt1-normal-w4.json"
+          }
+        },
+        {
+          "attempt": 2,
+          "launch_order": [
+            "normal",
+            "adversarial"
+          ],
+          "throughput_ratio": 0.8965663242581963,
+          "memory_ratio_rss": 1.0020863785715177,
+          "passed": true,
+          "normal_samples_per_hour": 500773188.8457163,
+          "adversarial_samples_per_hour": 448976377.2104594,
+          "normal_max_worker_rss_kib": 320172,
+          "adversarial_max_worker_rss_kib": 320840,
+          "reports": {
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt2-normal-w4.json",
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt2-adversarial-w4.json"
+          }
+        }
+      ]
     },
     "8": {
-      "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-normal-w8.json",
-      "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-adversarial-w8.json"
+      "attempts": [
+        {
+          "attempt": 0,
+          "launch_order": [
+            "normal",
+            "adversarial"
+          ],
+          "throughput_ratio": 0.8143791680212646,
+          "memory_ratio_rss": 1.0028968858477136,
+          "passed": true,
+          "normal_samples_per_hour": 366364670.4955737,
+          "adversarial_samples_per_hour": 298359755.5505701,
+          "normal_max_worker_rss_kib": 320344,
+          "adversarial_max_worker_rss_kib": 321272,
+          "reports": {
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt0-normal-w8.json",
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt0-adversarial-w8.json"
+          }
+        },
+        {
+          "attempt": 1,
+          "launch_order": [
+            "adversarial",
+            "normal"
+          ],
+          "throughput_ratio": 1.3301581983417934,
+          "memory_ratio_rss": 1.0030579131303046,
+          "passed": true,
+          "normal_samples_per_hour": 248599032.87589887,
+          "adversarial_samples_per_hour": 330676041.6797179,
+          "normal_max_worker_rss_kib": 320480,
+          "adversarial_max_worker_rss_kib": 321460,
+          "reports": {
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt1-adversarial-w8.json",
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt1-normal-w8.json"
+          }
+        },
+        {
+          "attempt": 2,
+          "launch_order": [
+            "normal",
+            "adversarial"
+          ],
+          "throughput_ratio": 0.8538918214187604,
+          "memory_ratio_rss": 1.0033476148244376,
+          "passed": true,
+          "normal_samples_per_hour": 340226538.3794593,
+          "adversarial_samples_per_hour": 290516658.5518363,
+          "normal_max_worker_rss_kib": 320228,
+          "adversarial_max_worker_rss_kib": 321300,
+          "reports": {
+            "normal": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt2-normal-w8.json",
+            "adversarial": "/home/hj/userfeedback2/uid5-0006/artifacts/perf-attempt2-adversarial-w8.json"
+          }
+        }
+      ]
     }
   }
 }

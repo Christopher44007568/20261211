@@ -1,7 +1,7 @@
 {
   "schema": "advbind-acceptance-report-v1",
-  "generated_at_unix": 1796931277.4088967,
-  "elapsed_seconds": 50.69950318336487,
+  "generated_at_unix": 1796932484.7053623,
+  "elapsed_seconds": 78.65548133850098,
   "environment": {
     "python": "3.12.3",
     "executable": "/usr/bin/python3",
@@ -22,8 +22,8 @@
   },
   "performance": {
     "all_passed": true,
-    "worst_throughput_ratio": 0.8518034722608069,
-    "worst_memory_ratio_rss": 1.0041809150587824,
+    "worst_throughput_ratio": 0.8538918214187604,
+    "worst_memory_ratio_rss": 1.0033476148244376,
     "path": "/home/hj/userfeedback2/uid5-0006/artifacts/performance-report.json"
   },
   "all_passed": true
