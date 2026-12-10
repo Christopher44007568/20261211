@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmdbreader"
+version = "0.1.0"
+description = "Exact, mmap-backed MaxMind DB reader with pointer traces and stable error offsets"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "mmdbreader contributors" }]
+keywords = ["maxmind", "mmdb", "geoip", "ip", "binary-parser"]
+dependencies = []
+
+[project.scripts]
+mmdbreader = "mmdbreader.cli:main"
+
+[tool.setuptools]
+packages = ["mmdbreader", "maxminddb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
