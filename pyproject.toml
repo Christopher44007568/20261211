@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cross-worker-gradient-codec"
+version = "0.1.0"
+description = "Deterministic cross-worker gradient encoding with long-horizon error control"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.setuptools]
+packages = ["gradient_codec"]
+
+[tool.setuptools.package-data]
+gradient_codec = ["native/*.c", "native/*.h"]
