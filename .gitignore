@@ -1,0 +1,12 @@
+/bin/
+/build/
+/dwarfline
+/dwarflinebench
+/dwarfgen
+*.test
+*.out
+__pycache__/
+.pytest_cache/
+artifacts/*.bin
+artifacts/*.line
+artifacts/*.elf
