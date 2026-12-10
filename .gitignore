@@ -1,0 +1,8 @@
+/build/
+/gocache/
+*.test
+*.out
+__pycache__/
+*.py[cod]
+.venv/
+*.tmp

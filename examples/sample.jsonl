@@ -1,0 +1,14 @@
+{"id":"sample-001","method_a":100.0,"method_b":100.4,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-002","method_a":100.0,"method_b":99.7,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-003","method_a":100.0,"method_b":100.1,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-004","method_a":100.0,"method_b":100.2,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-005","method_a":100.0,"method_b":99.9,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-006","method_a":100.0,"method_b":100.3,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-007","method_a":100.0,"method_b":99.8,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-008","method_a":100.0,"method_b":100.5,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-009","method_a":100.0,"method_b":100.6,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-010","method_a":100.0,"method_b":100.0,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-extreme","method_a":100.0,"method_b":180.0,"unit_a":"mm","unit_b":"mm"}
+{"id":"one-sided-missing-a","method_a":null,"method_b":999.0,"unit_a":"mm","unit_b":"mm"}
+{"id":"one-sided-missing-b","method_a":100.0,"method_b":null,"unit_a":"mm","unit_b":"mm"}
+{"id":"sample-001","method_a":100.0,"method_b":100.4,"unit_a":"mm","unit_b":"mm"}
