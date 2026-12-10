@@ -1,0 +1,37 @@
+{
+  "tool": "stable-weight-queue-benchmark",
+  "passed": true,
+  "requirements": {
+    "throughput_ops_per_s_min": 5000000.000,
+    "p99_latency_ns_max": 8000,
+    "memory_payload_ratio_max": 1.300
+  },
+  "throughput": {
+    "operations_per_trial": 5000000,
+    "median_ops_per_s": 5715290.423,
+    "trials": [
+      {"seconds": 0.870, "ops_per_s": 5746654.366, "insert_seconds": 0.060, "update_seconds": 0.395, "pop_seconds": 0.414},
+      {"seconds": 0.948, "ops_per_s": 5275198.001, "insert_seconds": 0.051, "update_seconds": 0.429, "pop_seconds": 0.467},
+      {"seconds": 0.875, "ops_per_s": 5715290.423, "insert_seconds": 0.059, "update_seconds": 0.426, "pop_seconds": 0.390}
+    ],
+    "passed": true
+  },
+  "latency_ns": {
+    "insert": {"samples": 200000, "p50": 40, "p95": 80, "p99": 170, "p999": 500, "max": 33870, "mean": 43.776},
+    "update": {"samples": 500000, "p50": 190, "p95": 470, "p99": 630, "p999": 840, "max": 42504, "mean": 216.685},
+    "pop_one": {"samples": 500000, "p50": 510, "p95": 930, "p99": 1220, "p999": 1860, "max": 436359, "mean": 548.317},
+    "batch16_call": {"samples": 10000, "p50": 1870, "p95": 3400, "p99": 4120, "p999": 13350, "max": 20110, "mean": 2042.459},
+    "empty_pop_call": {"samples": 100000, "p50": 20, "p95": 20, "p99": 20, "p999": 20, "max": 11120, "mean": 15.704}
+  },
+  "memory": {
+    "payload128": {"name": "128-byte inline payload", "elements": 200000, "queue_tracked_bytes": 33000028, "payload_bytes": 25600000, "ratio_to_payload": 1.289, "passed": true},
+    "payload256": {"name": "256-byte inline payload", "elements": 100000, "queue_tracked_bytes": 29300012, "payload_bytes": 25600000, "ratio_to_payload": 1.145, "passed": true}
+  },
+  "vmrss_kb_at_report": 35048,
+  "gates": {
+    "median_throughput_5m_ops_s": true,
+    "all_phase_p99_below_8us": true,
+    "memory_payload128_ratio_below_1_3": true,
+    "memory_payload256_ratio_below_1_3": true
+  }
+}

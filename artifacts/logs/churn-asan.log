@@ -1,0 +1,6 @@
+cycle=0 size=20000 bytes=900052
+cycle=50000 size=20000 bytes=900052
+cycle=100000 size=20000 bytes=900052
+cycle=150000 size=20000 bytes=900052
+churn complete cycles=200000 removed_and_reinserted=6511844 initial_bytes=900052 max_bytes=900052 final_size=20000
+CHURN CHECK PASS

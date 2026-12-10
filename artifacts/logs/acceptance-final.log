@@ -1,0 +1,55 @@
+PASS: empty_initial_state
+PASS: pop_empty_buffer
+PASS: pop_null_output
+PASS: pop_zero_capacity
+PASS: peek_empty
+PASS: update_missing_key
+PASS: missing_key_not_present
+PASS: insert_after_empty
+PASS: single_pop_content
+PASS: repeated_pop_after_drain
+PASS: second_repeated_empty_pop
+PASS: queue_empty_after_repeated_pops
+PASS: insert_equal_weight_10
+PASS: insert_equal_weight_20
+PASS: insert_equal_weight_30
+PASS: insert_equal_weight_40
+PASS: equal_weight_batch_keeps_insertion_order -- got 10,20
+PASS: update_remaining_oldest
+PASS: remaining_batch_count -- got 2
+PASS: updated_key_uses_new_weight
+PASS: remaining_equal_weight_fifo
+PASS: updated_scenario_drained
+PASS: named_insert_1
+PASS: named_insert_2
+PASS: named_insert_3
+PASS: named_insert_4
+PASS: named_insert_5
+PASS: named_insert_6
+PASS: named_insert_7
+PASS: named_insert_8
+PASS: named_update_2
+PASS: reference_update_2
+PASS: named_update_8
+PASS: reference_update_8
+PASS: named_extreme_max
+PASS: reference_extreme_max
+PASS: named_extreme_min
+PASS: reference_extreme_min
+PASS: named_full_order
+PASS: named_drained
+PASS: named_empty_repeat
+PASS: duplicate_first_insert
+PASS: strict_duplicate_rejected
+PASS: rejected_duplicate_preserves_original
+PASS: upsert_existing_updates
+PASS: upsert_preserves_insert_sequence
+PASS: upsert_new_inserts
+PASS: upsert_order
+PASS: large_equal_weight_fifo_all -- returned 100000 records
+PASS: large_equal_empty_repeat
+PASS: random_differential_seed_20261211 -- 120000 interleaved operations matched brute-force reference
+PASS: random_differential_seed_20261212 -- 60000 interleaved operations matched brute-force reference
+PASS: random_differential_seed_20261213 -- 30000 interleaved operations matched brute-force reference
+
+ACCEPTANCE PASSED (53 checks, 2808 ms)

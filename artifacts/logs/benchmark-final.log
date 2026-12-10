@@ -1,0 +1,24 @@
+=== throughput: three independent 5,000,000-call workloads ===
+throughput trial salt=1311768467463790320 total=0.870s rate=5746654 ops/s phases insert=0.060 update=0.395 pop=0.414 sink=6143882478923645544
+throughput trial salt=10088960100073382629 total=0.948s rate=5275198 ops/s phases insert=0.051 update=0.429 pop=0.467 sink=12108427276341460183
+throughput trial salt=3340163537697253082 total=0.875s rate=5715290 ops/s phases insert=0.059 update=0.426 pop=0.390 sink=1482820835863909019
+median throughput=5715290 ops/s; range=5275198..5746654
+
+=== steady-state latency ===
+latency steady-state samples (sink=500692490697)
+  insert             n= 200000 p50=    40 p95=    80 p99=   170 p999=    500 max=   33870 ns
+  update             n= 500000 p50=   190 p95=   470 p99=   630 p999=    840 max=   42504 ns
+  pop_one            n= 500000 p50=   510 p95=   930 p99=  1220 p999=   1860 max=  436359 ns
+  batch16_call       n=  10000 p50=  1870 p95=  3400 p99=  4120 p999=  13350 max=   20110 ns
+  empty_pop          n= 100000 p50=    20 p95=    20 p99=    20 p999=     20 max=   11120 ns
+worst phase p99=4120 ns limit=8000
+
+=== memory budget ===
+memory 128-byte inline payload: elements=200000 queue_bytes=33000028 payload_bytes=25600000 ratio=1.289
+memory 256-byte inline payload: elements=100000 queue_bytes=29300012 payload_bytes=25600000 ratio=1.145
+
+=== GATES ===
+throughput median >= 5,000,000 ops/s: PASS (5715290)
+all measured phase p99 < 8,000 ns: PASS (worst 4120 ns)
+memory ratio <= 1.30: PASS (128B=1.289, 256B=1.145)
+FINAL PASS
