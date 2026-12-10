@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chunk-f1-aggregator"
+version = "1.0.0"
+description = "Zero-dependency exact chunk-boundary entity F1 aggregator for sequence labeling"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Codex" }]
+keywords = ["ner", "sequence-labeling", "chunk-f1", "entity-metrics", "streaming"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+chunk-f1 = "chunk_f1.cli:main"
+
+[tool.setuptools]
+packages = ["chunk_f1"]
+
+[tool.unittest]
+start-dir = "tests"

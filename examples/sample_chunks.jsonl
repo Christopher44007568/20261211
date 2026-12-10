@@ -1,0 +1,3 @@
+{"sequence_id":"news-001","chunk_id":"c0","start":0,"gold_labels":["B-PER","I-PER"],"pred_labels":["B-PER","I-PER"]}
+{"sequence_id":"news-001","chunk_id":"c1","start":2,"gold_labels":["I-PER","O","B-ORG","I-ORG"],"pred_labels":["I-PER","O","B-ORG","I-ORG"]}
+{"sequence_id":"news-001","chunk_id":"c2","start":6,"gold_labels":["O","B-LOC","I-LOC","I-LOC","O","O"],"pred_labels":["O","B-LOC","I-LOC","I-LOC","O","O"]}
