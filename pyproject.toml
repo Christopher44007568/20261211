@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jwt-decomposer"
+version = "0.1.0"
+description = "Strict dependency-free decomposer for JWT and JWS compact strings"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+jwt-decompose = "jwt_decomposer.cli:main"
+
+[tool.setuptools]
+packages = ["jwt_decomposer"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
