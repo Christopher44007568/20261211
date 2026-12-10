@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huber-one"
+version = "1.0.0"
+description = "Zero-runtime-dependency weighted one-dimensional Huber location and scale estimator"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Feedback UID 5-0074" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["huber"]
+
+[tool.unittest]
+start-dir = "tests"
