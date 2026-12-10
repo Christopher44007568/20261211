@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stable-string-dict"
+version = "1.0.0"
+description = "Compact persistent string dictionary with stable uint32 IDs and a fast C stream scanner."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools]
+packages = ["stringdict"]
+
+[tool.setuptools.package-data]
+stringdict = ["native/stringdict.c", "libstringdict.so"]
