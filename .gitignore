@@ -1,0 +1,8 @@
+/hclstream
+/hclstream.test
+/cmd/hclstream/hclstream
+*.test
+*.prof
+/artifacts/benchmark-report.json
+/artifacts/rich-ast.json
+/artifacts/splitter-bench.txt
