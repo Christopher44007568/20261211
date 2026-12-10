@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "input_bytes": 120000030,
+  "rounds": 7,
+  "warmup_runs": 1,
+  "chunk_size": 65536,
+  "seconds": [1.094473, 1.106374, 1.149381, 1.136916, 1.238879, 1.207891, 1.157809],
+  "mb_per_second": [109.64, 108.46, 104.40, 105.55, 96.86, 99.35, 103.64],
+  "median_mb_per_second": 104.40,
+  "best_mb_per_second": 109.64,
+  "gate_mbps": 100.00,
+  "throughput_passed": true,
+  "parser_state_bytes": 6719,
+  "state_limit_bytes": 65536,
+  "state_passed": true,
+  "max_rss_kib": 119732,
+  "atom_count": 46956531,
+  "bond_count": 43826097,
+  "ring_count": 5217392,
+  "molecule_count": 8347826,
+  "fingerprint": "745d8fb09d851b85"
+}
