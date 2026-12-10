@@ -1,0 +1,3 @@
+# No third-party runtime dependencies.
+# The implementation uses only the Python 3.10+ standard library
+# (random, math, json, os, multiprocessing, tempfile, array-compatible lists).

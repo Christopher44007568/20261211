@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gradnoise"
+version = "0.1.0"
+description = "Reproducible counter-based gradient noise for distributed parameter updates"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["gradnoise"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
