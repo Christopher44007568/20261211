@@ -1,0 +1,9 @@
+/build/
+*.o
+*.obj
+*.gch
+*.core
+core.*
+__pycache__/
+*.pyc
+artifacts/*.log
