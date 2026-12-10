@@ -1,0 +1,30 @@
+{
+  "config": {
+    "positive_iou": 0.5,
+    "duplicate_iou": 0.95,
+    "tiny_area": 1024,
+    "negative_ratio": 3,
+    "max_negatives_per_image": null,
+    "box_loss_weight": 1.0
+  },
+  "images": [
+    {
+      "image_id": "tiny-target",
+      "candidates": [
+        {"box": [10, 10, 20, 20], "logit": 2.0, "class_id": 0},
+        {"box": [60, 60, 160, 160], "logit": -1.5, "class_id": 0}
+      ],
+      "ground_truths": [
+        {"box": [10, 10, 21, 21], "class_id": 0}
+      ]
+    },
+    {
+      "image_id": "unlabeled-hard-negative",
+      "candidates": [
+        {"box": [0, 0, 500, 500], "logit": 5.0, "class_id": 0},
+        {"box": [500, 500, 900, 900], "logit": 4.0, "class_id": 0}
+      ],
+      "ground_truths": []
+    }
+  ]
+}
