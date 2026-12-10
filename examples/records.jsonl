@@ -1,0 +1,11 @@
+[1, "cardiovascular"]
+[1, "cancer"]
+[1, 0]
+{"time": 2, "event_type": "cancer"}
+{"time": 2, "cause": "cardiovascular", "observed": true}
+[3, null]
+[4, "cardiovascular"]
+{"time": 5, "event_type": "cancer", "censored": true}
+[5, "cancer"]
+[5, "stroke"]
+[5, 0]

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "competing-risk-cif"
+version = "1.0.0"
+description = "从零实现的流式竞争风险累计发生率组件，支持删失、同刻事件、空类型和分块合并"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+competing-risks-cif = "competing_risks.cli:main"
+
+[tool.setuptools]
+packages = ["competing_risks"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
