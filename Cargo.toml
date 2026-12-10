@@ -1,0 +1,20 @@
+[package]
+name = "tail_dependence"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming rank-based joint tail dependence estimator"
+license = "MIT"
+
+[lib]
+name = "tail_dependence"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tail-dependence"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"

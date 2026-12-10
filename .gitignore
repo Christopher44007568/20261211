@@ -1,0 +1,5 @@
+/target/
+__pycache__/
+*.pyc
+/artifacts/acceptance-data/
+.pytest_cache/
