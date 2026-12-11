@@ -1,0 +1,15 @@
+# Build artifacts
+/evalplatform
+/evalplatform.exe
+/bin/
+
+# Local verification output
+/artifacts/*
+!/artifacts/.gitkeep
+
+# Go and editor noise
+*.test
+*.out
+*.tmp
+.idea/
+.vscode/
