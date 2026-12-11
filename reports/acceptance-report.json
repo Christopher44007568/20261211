@@ -1,0 +1,493 @@
+{
+  "uid": "5-0051",
+  "generated_at": "2026-12-11T00:33:06.710399+00:00",
+  "elapsed_seconds": 8.191,
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "checks_total": 74,
+  "checks_passed": 74,
+  "checks_failed": 0,
+  "overall_pass": true,
+  "parity": {
+    "max_coefficient_relative_error": 0.0,
+    "max_objective_relative_error": 4.336808689942018e-19
+  },
+  "benchmark": {
+    "uid": "5-0051",
+    "component": "deterministic-lts-cstep",
+    "latency_gate_p99_ms": 60,
+    "memory_gate_auxiliary_ratio": 1.5,
+    "cases": [
+      {
+        "n": 1024,
+        "base_n": 1024,
+        "d": 4,
+        "contamination_percent": 40,
+        "duplicate_rows": 0,
+        "warmup": 11,
+        "repeats": 101,
+        "p50_ms": 3.126518,
+        "p95_ms": 3.179759,
+        "p99_ms": 3.605698,
+        "min_ms": 3.06803,
+        "mean_ms": 3.14427381188,
+        "max_ms": 4.180255,
+        "design_matrix_bytes": 32768,
+        "auxiliary_bytes": 16352,
+        "auxiliary_to_design_ratio": 0.4990234375,
+        "process_max_rss_kib": 15468,
+        "rss_to_design_ratio": 483.375,
+        "latency_passed": true,
+        "memory_passed": true,
+        "passed": true
+      },
+      {
+        "n": 2048,
+        "base_n": 2048,
+        "d": 6,
+        "contamination_percent": 40,
+        "duplicate_rows": 0,
+        "warmup": 11,
+        "repeats": 101,
+        "p50_ms": 8.073471,
+        "p95_ms": 8.239043,
+        "p99_ms": 8.935188,
+        "min_ms": 7.993743,
+        "mean_ms": 8.1078860198,
+        "max_ms": 9.106837,
+        "design_matrix_bytes": 98304,
+        "auxiliary_bytes": 32208,
+        "auxiliary_to_design_ratio": 0.32763671875,
+        "process_max_rss_kib": 15468,
+        "rss_to_design_ratio": 161.125,
+        "latency_passed": true,
+        "memory_passed": true,
+        "passed": true
+      },
+      {
+        "n": 4096,
+        "base_n": 4096,
+        "d": 8,
+        "contamination_percent": 40,
+        "duplicate_rows": 0,
+        "warmup": 11,
+        "repeats": 101,
+        "p50_ms": 28.099569,
+        "p95_ms": 29.085494,
+        "p99_ms": 30.034262,
+        "min_ms": 27.850688,
+        "mean_ms": 28.2256997921,
+        "max_ms": 31.711825,
+        "design_matrix_bytes": 262144,
+        "auxiliary_bytes": 63552,
+        "auxiliary_to_design_ratio": 0.242431640625,
+        "process_max_rss_kib": 15468,
+        "rss_to_design_ratio": 60.421875,
+        "latency_passed": true,
+        "memory_passed": true,
+        "passed": true
+      },
+      {
+        "n": 4352,
+        "base_n": 4096,
+        "d": 8,
+        "contamination_percent": 40,
+        "duplicate_rows": 256,
+        "warmup": 11,
+        "repeats": 101,
+        "p50_ms": 23.609997,
+        "p95_ms": 24.643371,
+        "p99_ms": 27.506371,
+        "min_ms": 23.365486,
+        "mean_ms": 23.8647885842,
+        "max_ms": 30.828509,
+        "design_matrix_bytes": 278528,
+        "auxiliary_bytes": 67392,
+        "auxiliary_to_design_ratio": 0.241957720588,
+        "process_max_rss_kib": 15468,
+        "rss_to_design_ratio": 56.8676470588,
+        "latency_passed": true,
+        "memory_passed": true,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "build-all",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cpp-unit-tests",
+      "passed": true,
+      "detail": [
+        "ALL_ROBUST_TESTS_PASSED"
+      ]
+    },
+    {
+      "name": "benchmark-process",
+      "passed": true,
+      "detail": [
+        "BENCH_PASS"
+      ]
+    },
+    {
+      "name": "performance-1024x4-p99",
+      "passed": true,
+      "detail": "p99=3.606ms"
+    },
+    {
+      "name": "memory-1024x4-ratio",
+      "passed": true,
+      "detail": "aux/design=0.499"
+    },
+    {
+      "name": "performance-2048x6-p99",
+      "passed": true,
+      "detail": "p99=8.935ms"
+    },
+    {
+      "name": "memory-2048x6-ratio",
+      "passed": true,
+      "detail": "aux/design=0.328"
+    },
+    {
+      "name": "performance-4096x8-p99",
+      "passed": true,
+      "detail": "p99=30.034ms"
+    },
+    {
+      "name": "memory-4096x8-ratio",
+      "passed": true,
+      "detail": "aux/design=0.242"
+    },
+    {
+      "name": "performance-4352x8-p99",
+      "passed": true,
+      "detail": "p99=27.506ms"
+    },
+    {
+      "name": "memory-4352x8-ratio",
+      "passed": true,
+      "detail": "aux/design=0.242"
+    },
+    {
+      "name": "parity-00-status",
+      "passed": true,
+      "detail": "n=12 d=2 h=6"
+    },
+    {
+      "name": "parity-00-inliers",
+      "passed": true,
+      "detail": "cpp=[0, 2, 3, 5, 8, 10] ref=[0, 2, 3, 5, 8, 10]"
+    },
+    {
+      "name": "parity-00-h",
+      "passed": true,
+      "detail": "cpp=6 ref=6"
+    },
+    {
+      "name": "parity-00-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-00-objective",
+      "passed": true,
+      "detail": "relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-01-status",
+      "passed": true,
+      "detail": "n=16 d=3 h=8"
+    },
+    {
+      "name": "parity-01-inliers",
+      "passed": true,
+      "detail": "cpp=[5, 6, 7, 9, 10, 11, 12, 15] ref=[5, 6, 7, 9, 10, 11, 12, 15]"
+    },
+    {
+      "name": "parity-01-h",
+      "passed": true,
+      "detail": "cpp=8 ref=8"
+    },
+    {
+      "name": "parity-01-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-01-objective",
+      "passed": true,
+      "detail": "relative_error=2.168e-19"
+    },
+    {
+      "name": "parity-02-status",
+      "passed": true,
+      "detail": "n=14 d=2 h=7"
+    },
+    {
+      "name": "parity-02-inliers",
+      "passed": true,
+      "detail": "cpp=[6, 7, 8, 9, 10, 11, 13] ref=[6, 7, 8, 9, 10, 11, 13]"
+    },
+    {
+      "name": "parity-02-h",
+      "passed": true,
+      "detail": "cpp=7 ref=7"
+    },
+    {
+      "name": "parity-02-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-02-objective",
+      "passed": true,
+      "detail": "relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-03-status",
+      "passed": true,
+      "detail": "n=14 d=3 h=7"
+    },
+    {
+      "name": "parity-03-inliers",
+      "passed": true,
+      "detail": "cpp=[0, 2, 3, 8, 10, 12, 13] ref=[0, 2, 3, 8, 10, 12, 13]"
+    },
+    {
+      "name": "parity-03-h",
+      "passed": true,
+      "detail": "cpp=7 ref=7"
+    },
+    {
+      "name": "parity-03-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-03-objective",
+      "passed": true,
+      "detail": "relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-04-status",
+      "passed": true,
+      "detail": "n=16 d=4 h=8"
+    },
+    {
+      "name": "parity-04-inliers",
+      "passed": true,
+      "detail": "cpp=[3, 4, 7, 11, 12, 13, 14, 15] ref=[3, 4, 7, 11, 12, 13, 14, 15]"
+    },
+    {
+      "name": "parity-04-h",
+      "passed": true,
+      "detail": "cpp=8 ref=8"
+    },
+    {
+      "name": "parity-04-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-04-objective",
+      "passed": true,
+      "detail": "relative_error=2.982e-19"
+    },
+    {
+      "name": "parity-05-status",
+      "passed": true,
+      "detail": "n=10 d=1 h=5"
+    },
+    {
+      "name": "parity-05-inliers",
+      "passed": true,
+      "detail": "cpp=[4, 6, 7, 8, 9] ref=[4, 6, 7, 8, 9]"
+    },
+    {
+      "name": "parity-05-h",
+      "passed": true,
+      "detail": "cpp=5 ref=5"
+    },
+    {
+      "name": "parity-05-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-05-objective",
+      "passed": true,
+      "detail": "relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-06-status",
+      "passed": true,
+      "detail": "n=8 d=2 h=4"
+    },
+    {
+      "name": "parity-06-inliers",
+      "passed": true,
+      "detail": "cpp=[2, 4, 6, 7] ref=[2, 4, 6, 7]"
+    },
+    {
+      "name": "parity-06-h",
+      "passed": true,
+      "detail": "cpp=4 ref=4"
+    },
+    {
+      "name": "parity-06-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-06-objective",
+      "passed": true,
+      "detail": "relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-07-status",
+      "passed": true,
+      "detail": "n=14 d=4 h=7"
+    },
+    {
+      "name": "parity-07-inliers",
+      "passed": true,
+      "detail": "cpp=[7, 8, 9, 10, 11, 12, 13] ref=[7, 8, 9, 10, 11, 12, 13]"
+    },
+    {
+      "name": "parity-07-h",
+      "passed": true,
+      "detail": "cpp=7 ref=7"
+    },
+    {
+      "name": "parity-07-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "parity-07-objective",
+      "passed": true,
+      "detail": "relative_error=4.337e-19"
+    },
+    {
+      "name": "high-precision-parity-summary",
+      "passed": true,
+      "detail": "max_coeff_rel=0.000e+00 max_objective_rel=4.337e-19"
+    },
+    {
+      "name": "scenario-high-status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-high-h",
+      "passed": true,
+      "detail": "h=200"
+    },
+    {
+      "name": "scenario-high-recovers-beta",
+      "passed": true,
+      "detail": "coeff=[1.201423984956494, -0.8016786814790304, 0.44932889683840155, 2.097261675508046] max_rel=1.679e-03"
+    },
+    {
+      "name": "scenario-high-inlier-cardinality",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-repeated-run-identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-output-bytes-identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-scale-inlier-set",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-scale-coefficients",
+      "passed": true,
+      "detail": "max_relative_error=0.000e+00"
+    },
+    {
+      "name": "scenario-scale-objective",
+      "passed": true,
+      "detail": "objective_scale_ratio=1e+12"
+    },
+    {
+      "name": "scenario-empty-rc",
+      "passed": true,
+      "detail": "rc=0 "
+    },
+    {
+      "name": "scenario-empty-status",
+      "passed": true,
+      "detail": "empty_matrix"
+    },
+    {
+      "name": "scenario-empty-output",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-zero-columns-rc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scenario-zero-columns-tie-order",
+      "passed": true,
+      "detail": "[1, 2, 3]"
+    },
+    {
+      "name": "extreme-65-recovery",
+      "passed": true,
+      "detail": "relative_beta_error=5.0508e-03"
+    },
+    {
+      "name": "extreme-65-inlier-purity",
+      "passed": true,
+      "detail": "precision=0.988 h=80"
+    },
+    {
+      "name": "recovery-baseline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery-simulated-kill-137",
+      "passed": true,
+      "detail": "simulated interruption after seed 7"
+    },
+    {
+      "name": "recovery-checkpoint-durable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery-resume-rc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery-same-solution",
+      "passed": true,
+      "detail": "mismatches="
+    },
+    {
+      "name": "recovery-no-second-solution",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
