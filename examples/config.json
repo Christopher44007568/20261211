@@ -1,0 +1,7 @@
+{
+  "prior": "0.37",
+  "costs": [[0.0, 3.0], [7.0, 0.0]],
+  "actions": ["decide_h0", "decide_h1"],
+  "tie_order": ["decide_h0", "decide_h1"],
+  "deduplicate_evidence_ids": true
+}

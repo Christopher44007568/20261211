@@ -1,0 +1,6 @@
+{"evidence_id": "sensor-1", "llr": 0.22}
+null
+{"missing": true, "reason": "sensor_offline"}
+{"evidence_id": "sensor-2", "log_likelihood_ratio": -0.08}
+{"evidence_id": "sensor-3", "likelihoods": [0.8, 0.35]}
+{"evidence_id": "sensor-1", "llr": 0.22}

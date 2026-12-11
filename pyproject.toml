@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asymmetric-bayes-decision"
+version = "1.0.0"
+description = "Fixed-state asymmetric-cost Bayesian decisions with shard merging"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "UID 5-0054 delivery" }]
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["asymmetric_bayes*"]
+
+[project.scripts]
+asymmetric-bayes = "asymmetric_bayes.cli:main"
