@@ -1,0 +1,11 @@
+# Build outputs and local verification artifacts
+/artifacts/
+/pagescan
+/mkparquet
+*.test
+*.out
+
+# Go and editor caches
+/.cache/
+*.swp
+.DS_Store
