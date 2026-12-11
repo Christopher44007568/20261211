@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hard-focus-training"
+version = "0.1.0"
+description = "Deterministic hard-example focused focal training with centralized parity"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Feedback UID 5-0080" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["hard_focus"]
+
+[tool.unittest]
+start-dir = "tests"
