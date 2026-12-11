@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayes-factor-stream"
+version = "1.0.0"
+description = "Streaming two-group Beta-Binomial Bayes factors with stable extreme-scale numerics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Codex" }]
+dependencies = []
+
+[project.scripts]
+bayes-factor = "bayes_factor.cli:main"
+
+[tool.setuptools]
+packages = ["bayes_factor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

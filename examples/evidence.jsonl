@@ -1,0 +1,11 @@
+{"group": "A", "outcome": 1}
+{"group": "A", "outcome": 0}
+{"group": "A", "outcome": 1}
+{"group": "control", "converted": false}
+{"group": "B", "outcome": 1}
+{"arm": "treatment", "converted": true}
+{"group_id": "B", "y": 1}
+null
+{"missing": true, "reason": "sensor gap"}
+{"group": "A", "successes": 12, "failures": 8}
+{"group": "B", "successes": 15, "failures": 5}
