@@ -1,0 +1,15 @@
+build/
+*.o
+*.obj
+*.a
+*.so
+*.dSYM/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+artifacts/*.log
+*.tmp
+gmon.out
+*.prof
