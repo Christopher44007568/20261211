@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pair-preference-evaluator"
+version = "1.0.0"
+description = "Shard-safe pairwise model preference ranking, win rates, and Wilson confidence intervals"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pair Preference Team" }]
+dependencies = []
+
+[project.scripts]
+pair-preference = "pair_preference.cli:main"
+
+[tool.setuptools]
+packages = ["pair_preference"]
+
+[tool.unittest]
+start-dir = "tests"
