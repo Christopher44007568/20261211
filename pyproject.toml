@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-state-transition-stats"
+version = "1.0.0"
+description = "Sparse multi-state transition counts, probabilities, Wilson confidence, shard alignment and recovery"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+state-transitions = "state_transitions.cli:main"
+
+[tool.setuptools]
+packages = ["state_transitions"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
