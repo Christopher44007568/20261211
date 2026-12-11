@@ -1,0 +1,6 @@
+/target/
+# Runtime reports and logs are kept in the workspace and copied by the
+# evaluation harness, but are not part of the source commit.
+/artifacts/
+**/__pycache__/
+*.pyc
