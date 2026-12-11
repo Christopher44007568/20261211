@@ -1,0 +1,10 @@
+/build/
+*.o
+*.obj
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tmp
+/artifacts/*.log
+/artifacts/*.json
+!/artifacts/.gitkeep
