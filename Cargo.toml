@@ -1,0 +1,20 @@
+[package]
+name = "dynamic-pointset"
+version = "0.1.0"
+edition = "2021"
+description = "Dynamic 2-D point-set rectangle queries with stable ids"
+license = "MIT"
+
+[lib]
+name = "dynamic_pointset"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[[bin]]
+name = "pointset-bench"
+path = "src/bin/bench.rs"
+
