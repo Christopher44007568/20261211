@@ -1,0 +1,74 @@
+{
+  "uid": "5-0059",
+  "gate": {
+    "required_speedup_vs_python_reference": 8.0,
+    "measured_speedup_median": 116.3914156404424,
+    "measured_speedup_best": 110.8627528476059,
+    "measured_binding_speedup_median": 25.108338683663465,
+    "measured_binding_speedup_best": 23.864558534428873,
+    "max_abs_error_vs_python_reference": 6.661338147750939e-16,
+    "max_abs_error_binding_vs_python_reference": 6.661338147750939e-16,
+    "error_threshold": 1e-10,
+    "passed": true
+  },
+  "workload": {
+    "points": 300000,
+    "degree": 16,
+    "coefficient_count": 17,
+    "repeats": 7,
+    "seed": 50059,
+    "order": "ascending"
+  },
+  "timing_seconds": {
+    "cpp_median": 0.0007613329944433644,
+    "cpp_best": 0.0007457330066245049,
+    "cpp_runs": [
+      0.0007474340090993792,
+      0.0007613329944433644,
+      0.0007477839972125366,
+      0.0008003929979167879,
+      0.000827754003694281,
+      0.0007457330066245049,
+      0.0008025639981497079
+    ],
+    "cpp_binding_median": 0.0035292109969304875,
+    "cpp_binding_best": 0.0034643010003492236,
+    "cpp_binding_runs": [
+      0.004713211004855111,
+      0.004130904999328777,
+      0.003476029000012204,
+      0.0035136509977746755,
+      0.0035394500009715557,
+      0.0035292109969304875,
+      0.0034643010003492236
+    ],
+    "python_reference_median": 0.08861262499704026,
+    "python_reference_best": 0.08267401400371455,
+    "python_reference_runs": [
+      0.08899261700571515,
+      0.08847452599729877,
+      0.08337647900043521,
+      0.08861262499704026,
+      0.08879749399784487,
+      0.08896419199299999,
+      0.08267401400371455
+    ]
+  },
+  "throughput_points_per_second": {
+    "cpp_median": 394045709.55096966,
+    "cpp_binding_median": 85004835.43231714,
+    "python_reference_median": 3385522.0969926156
+  },
+  "checksum_sample": 260.0046603481489,
+  "environment": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "cpu_count": 16,
+    "load_average": [
+      3.8212890625,
+      2.060546875,
+      1.5
+    ],
+    "library": "/home/hj/userfeedback2/uid5-0059/build/libscalar_batch.so"
+  }
+}

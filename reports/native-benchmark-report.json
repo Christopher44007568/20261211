@@ -1,0 +1,27 @@
+{
+  "uid": "5-0059",
+  "benchmark": "native_cpp_scalar_batch",
+  "workload": {
+    "points": 2000000,
+    "degree": 16,
+    "coefficient_count": 17,
+    "iterations": 7
+  },
+  "timing_seconds": {
+    "best": 0.00800896,
+    "median": 0.0082608,
+    "runs": [0.0089098, 0.00800896, 0.0113075, 0.00937443, 0.0082608, 0.0082107, 0.0080109]
+  },
+  "throughput_points_per_second": {
+    "best": 2.4972e+08,
+    "median": 2.42107e+08
+  },
+  "memory": {
+    "input_output_bytes": 32000136,
+    "peak_rss_kib": 33540,
+    "auxiliary_bytes_above_input_output": 2344824,
+    "auxiliary_ratio_against_input_output": 0.0732754
+  },
+  "checksum_sample": -134.023,
+  "output": "reports/native-benchmark-report.json"
+}

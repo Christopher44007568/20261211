@@ -1,0 +1,14 @@
+{
+  "uid": "5-0059",
+  "generated_at_utc": "2026-12-11T01:58:05.781681+00:00",
+  "threshold_absolute": 1e-10,
+  "passed": true,
+  "cases": 182,
+  "checks": 16932,
+  "failures": [],
+  "max_absolute_error": 9.549652735252323e-16,
+  "max_error_case": "wide-d7[0]",
+  "elapsed_seconds": 0.6955526489909971,
+  "python": "3.12.3",
+  "platform": "linux"
+}

@@ -1,0 +1,24 @@
+{
+  "uid": "5-0059",
+  "gate": {
+    "required_auxiliary_memory_ratio_max": 0.3,
+    "auxiliary_bytes_over_input_output": 14946040,
+    "input_output_bytes": 128000264,
+    "auxiliary_ratio_against_input_output": 0.11676569667075061,
+    "auxiliary_ratio_against_peak_rss": 0.10455702303432764,
+    "passed": true
+  },
+  "measurement": {
+    "points": 8000000,
+    "degree": 32,
+    "evaluation_seconds": 0.2357332329993369,
+    "peak_rss_kib": 139596,
+    "current_vm_rss_kib": 139796,
+    "note": "Peak RSS includes the Python runtime, ctypes and mapped library."
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "cpu_count": 16
+  }
+}
