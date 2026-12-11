@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "check_count": 3001,
+  "numeric_tolerance": 1e-10,
+  "max_abs_errors": {
+    "hand-weighted": 5.551115123125783e-17,
+    "csv-input": 5.551115123125783e-17,
+    "random-one-shot": 7.105427357601002e-15,
+    "random-reordered": 7.105427357601002e-15,
+    "random-sharded-merge": 7.105427357601002e-15,
+    "all-same-one-shot": 0.0,
+    "all-same-sharded": 0.0,
+    "fixed-bin-trap-exact": 0.0
+  },
+  "benchmark": {
+    "record_count": 2000000,
+    "levels": 100000,
+    "rounds": 5,
+    "missing_ratio": 0.15,
+    "median_records_per_second": 14648728.292992556,
+    "minimum_records_per_second": 10428657.232583523,
+    "gate_records_per_second": 2000000,
+    "passed": true
+  },
+  "end_to_end_jsonl": {
+    "records": 2000000,
+    "elapsed_seconds": 0.4958006509987172,
+    "records_per_second": 4033879.3343076403,
+    "input_path": "build/acceptance-data/throughput-2m.jsonl"
+  }
+}

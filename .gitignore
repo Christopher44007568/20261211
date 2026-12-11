@@ -1,0 +1,8 @@
+/build/
+__pycache__/
+*.pyc
+*.o
+*.obj
+
+# Local verification outputs. The acceptance script writes its JSON report here.
+/artifacts/
