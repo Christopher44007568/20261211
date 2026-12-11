@@ -1,0 +1,97 @@
+# Leading comment containing # [fake] [[fake]] { fake }
+title = "TOML # stream"
+literal_title = 'literal # not comment'
+"key#tag" = "quoted hash"
+"empty-key" = ""
+empty_literal = ''
+unicode_basic = "he llo\u00e9\U0001F600"
+unicode_literal = 'café 😀'
+
+count = 1_000
+min_i64 = -9223372036854775808
+max_i64 = 9223372036854775807
+hex_value = 0xDEAD_BEEF
+octal_value = 0o755
+binary_value = 0b1010_1100
+
+ratio = -2.5e3
+pi = 3.14159
+exponent = 1E-2
+enabled = true
+disabled = false
+
+zulu = 1979-05-27T07:32:00Z
+offset_t = 1979-05-27T07:32:00.123456-08:00
+offset_space = 1979-05-27 07:32:00+08:00
+local_date_time = 1979-05-27T07:32:00.999
+local_date = 1979-05-27
+local_time = 07:32:00.500
+
+tags = [
+  "a", # comment with ] } " and #
+  'b#c',
+  1,
+  [2, 3],
+]
+empty_array = []
+
+inline = { x = 1, y = "two", nested = { z = true } }
+dotted_inline = { a.b = 1, a.c = 2, "quoted.key" = "v" }
+
+[server]
+host = "localhost"
+port = 8080
+
+[server.tls]
+enabled = true
+certificate = "/etc/ssl/cert.pem"
+
+[owner]
+name = "Tom"
+birthday = 1979-05-27T07:32:00-08:00
+
+[[products]]
+name = "Hammer"
+price = 10.5
+tags = ["tool", "hardware"]
+
+[products.details]
+weight_kg = 1.25
+sku = "HAM-001"
+
+[[products]]
+name = "Nail"
+price = 0.02
+
+[[routes]]
+name = "api"
+
+[[routes.hops]]
+host = "edge-1"
+region = "cn-east"
+
+[[routes.hops]]
+host = "edge-2"
+region = "cn-north"
+
+[[routes]]
+name = "web"
+
+[[routes.hops]]
+host = "edge-3"
+
+[multiline]
+basic = """
+first line
+second # not a comment
+third "quote"
+"""
+continuation = """
+line one \
+  continued \
+	end
+"""
+literal = '''
+raw \ text # stays
+'''
+literal_with_quotes = '''she said """hi"""'''
